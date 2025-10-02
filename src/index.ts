@@ -2,6 +2,15 @@ import { Hono } from 'hono'
 
 const app = new Hono()
 
+async function authenticate(c: any, next: any) {
+  if(c.req.header("Authorization")){
+    await next();
+  }else{
+    c.text('no access')
+  }
+}
+
+app.use(authenticate);
 
 
 app.post('/', async (c) => {
